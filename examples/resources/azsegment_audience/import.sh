@@ -1,0 +1,1 @@
+terraform import azsegment_audience.free_shipping_19 spa_avL4vykqzKToagU9es5Tj1:aud_3MKRe9uz5n2QcUvlQjSsr7temAH

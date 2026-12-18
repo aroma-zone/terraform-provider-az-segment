@@ -1,0 +1,1 @@
+terraform import 'azsegment_audience_activation.talon["Audience Entered"]' spa_avL4vykqzKToagU9es5Tj1:aud_3MKRe9uz5n2QcUvlQjSsr7temAH:act_3LdTcGRtcugBSPFG6Ocn8U3i9Cu

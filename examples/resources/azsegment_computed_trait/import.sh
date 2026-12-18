@@ -1,0 +1,1 @@
+terraform import azsegment_computed_trait.aov spa_avL4vykqzKToagU9es5Tj1:<computed_trait_id>
