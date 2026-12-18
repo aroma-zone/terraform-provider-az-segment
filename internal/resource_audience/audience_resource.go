@@ -117,7 +117,7 @@ func (r *audienceResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 			},
 			"key": schema.StringAttribute{
 				Computed: true, PlanModifiers: keep,
-				Description: "Audience key, derived from the name at creation (e.g. `po_free_shipping_w1_19`). " +
+				Description: "Audience key, derived from the name at creation (letters and digits split: `PO Free shipping W1 19` gives `po_free_shipping_w_1_19`). " +
 					"Destinations receive it as `audience_key`.",
 			},
 			"status": schema.StringAttribute{

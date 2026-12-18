@@ -79,7 +79,7 @@ func TestCreate_KeyFromNameAndSegmentDefaults(t *testing.T) {
 	f, r := setup(t)
 	got := create(t, r, planned())
 
-	if got.Key.ValueString() != "po_free_shipping_w1_19" {
+	if got.Key.ValueString() != "po_free_shipping_w_1_19" {
 		t.Errorf("key = %s", got.Key)
 	}
 	if got.Status.ValueString() != "Disabled" || got.Query.ValueString() != "trait('aov_incl_taxes') < 18" {
@@ -112,7 +112,7 @@ func TestUpdate_RenameKeepsKeyAndClearsDescription(t *testing.T) {
 
 	var got Model
 	mustOK(t, resp.State.Get(ctx, &got))
-	if got.Key.ValueString() != "po_free_shipping_w1_19" || got.Name.ValueString() != "PO Free shipping W1 19 renamed" {
+	if got.Key.ValueString() != "po_free_shipping_w_1_19" || got.Name.ValueString() != "PO Free shipping W1 19 renamed" {
 		t.Errorf("key/name = %s / %s", got.Key, got.Name)
 	}
 	if !got.Description.IsNull() {

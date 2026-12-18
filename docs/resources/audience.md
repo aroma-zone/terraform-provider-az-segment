@@ -14,7 +14,8 @@ An Engage audience of a Segment space. Segment derives the audience key from the
 
 ```terraform
 # Free shipping cohort: customers whose average order value is below 18 €.
-# The key (po_free_shipping_w1_19) is derived from the name at creation and never changes.
+# The key (po_free_shipping_w_1_19: Segment splits letters and digits) is derived from the name at
+# creation and never changes.
 resource "azsegment_audience" "free_shipping_19" {
   space_id    = "spa_avL4vykqzKToagU9es5Tj1"
   name        = "PO Free shipping W1 19"
@@ -50,7 +51,7 @@ output "audience_key" {
 ### Read-Only
 
 - `id` (String) Audience id (aud_...).
-- `key` (String) Audience key, derived from the name at creation (e.g. `po_free_shipping_w1_19`). Destinations receive it as `audience_key`.
+- `key` (String) Audience key, derived from the name at creation (letters and digits split: `PO Free shipping W1 19` gives `po_free_shipping_w_1_19`). Destinations receive it as `audience_key`.
 - `status` (String) Computation status reported by Segment (e.g. Disabled, Computing, Live).
 
 ## Import

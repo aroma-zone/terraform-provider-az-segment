@@ -58,6 +58,9 @@ var (
 	reTraits      = regexp.MustCompile(`^/spaces/([^/]+)/computed-traits$`)
 	reTrait       = regexp.MustCompile(`^/spaces/([^/]+)/computed-traits/([^/]+)$`)
 	nonKey        = regexp.MustCompile(`[^a-z0-9]+`)
+	lowerUpper    = regexp.MustCompile(`([a-z])([A-Z])`)
+	letterDigit   = regexp.MustCompile(`([A-Za-z])([0-9])`)
+	digitLetter   = regexp.MustCompile(`([0-9])([A-Za-z])`)
 )
 
 func (f *Segment) id(prefix string) string {
@@ -81,7 +84,7 @@ func (f *Segment) serve(w http.ResponseWriter, r *http.Request) {
 	case m.is(reAudiences) && r.Method == http.MethodPost:
 		id := f.id("aud")
 		a := map[string]any{
-			"id": id, "spaceId": m[1], "name": body["name"], "key": nonKey.ReplaceAllString(strings.ToLower(fmt.Sprint(body["name"])), "_"),
+			"id": id, "spaceId": m[1], "name": body["name"], "key": slug(fmt.Sprint(body["name"])),
 			"enabled": body["enabled"] == true, "definition": body["definition"], "audienceType": body["audienceType"],
 			"status": "Disabled", "createdBy": "x", "updatedBy": "", "createdAt": "t", "updatedAt": "t",
 			"computeCadence": map[string]any{"type": "REALTIME"},
@@ -199,7 +202,7 @@ func (f *Segment) serve(w http.ResponseWriter, r *http.Request) {
 	case m.is(reTraits) && r.Method == http.MethodPost:
 		id := f.id("ct")
 		t := map[string]any{
-			"id": id, "spaceId": m[1], "name": body["name"], "key": nonKey.ReplaceAllString(strings.ToLower(fmt.Sprint(body["name"])), "_"),
+			"id": id, "spaceId": m[1], "name": body["name"], "key": slug(fmt.Sprint(body["name"])),
 			"enabled": body["enabled"] == true, "definition": body["definition"], "status": "Disabled",
 			"createdBy": "x", "updatedBy": "", "createdAt": "t", "updatedAt": "t",
 			"options": map[string]any{"includeHistoricalData": false, "includeAnonymousUsers": false},
@@ -290,4 +293,14 @@ func write(w http.ResponseWriter, status int, data any, message ...string) {
 		return
 	}
 	_ = json.NewEncoder(w).Encode(map[string]any{"data": data})
+}
+
+// slug is the key Segment derives from a name, as seen live: camelCase and
+// letter/digit boundaries split, lower case, other runs replaced by _
+// ("PO Free shipping W1 19" => po_free_shipping_w_1_19).
+func slug(name string) string {
+	s := lowerUpper.ReplaceAllString(name, "${1}_${2}")
+	s = letterDigit.ReplaceAllString(s, "${1}_${2}")
+	s = digitLetter.ReplaceAllString(s, "${1}_${2}")
+	return strings.Trim(nonKey.ReplaceAllString(strings.ToLower(s), "_"), "_")
 }
